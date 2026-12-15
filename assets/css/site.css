@@ -623,6 +623,19 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 }
 
 /* ---------- Results ---------- */
+/* The still life is dissolved into the section colour in the image files
+   themselves, so the objects read as lying on the page in a patch of light,
+   not in a frame. Nothing is faded here: blending two near-black greens in
+   the browser rounds a step darker and leaves a ring. See DESIGN.md. */
+.results__art { margin: 0 calc(-1 * var(--gutter)) 12px; aspect-ratio: 2200 / 1422; }
+.results__art picture { display: block; height: 100%; }
+.results__art img { width: 100%; height: 100%; object-fit: cover; }
+.sec__head--art { margin-bottom: 0; }   /* the image's own dissolved margin is the gap */
+@media (min-width: 700px) {
+  .results__art { margin-inline: 0; aspect-ratio: 2972 / 1422; }
+}
+/* With system colours the page is no longer pine, so the image shows as a plate. */
+@media (forced-colors: active) { .results__art { overflow: hidden; border-radius: 4px; } }
 .result { padding: 28px 0 32px; border-top: 1px solid var(--line-dark); }
 .result:last-child { border-bottom: 1px solid var(--line-dark); }
 .result h3 { color: var(--apricot-400); }
@@ -792,7 +805,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   @page { margin: 16mm 15mm; }
   html { scroll-behavior: auto; }
   body { background: #fff; color: #000; }
-  .hdr, .skip, picture, .cred__art, .roles__bar, .role__toggle, .btn, .map, .xlink__icon { display: none !important; }
+  .hdr, .skip, picture, .cred__art, .results__art, .roles__bar, .role__toggle, .btn, .map, .xlink__icon { display: none !important; }
   .hero, .hero__ledger, .sec--dark, .sec--sage, .sec--white, .career, .career__opener, .quote, .contact, .ftr { background: none !important; color: #000 !important; }
   .hero { display: block; min-height: 0; }
   .hero__stage { display: block; padding: 0 0 12px; }

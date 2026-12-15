@@ -123,9 +123,27 @@ daylight from upper left.
 | `velvet` | Texture behind the philosophy quote |
 | `regalia` | Beside the degrees |
 | `drape-tall` | Contact section |
+| `instruments` | Under the results heading: stethoscope, reflex hammer, tuning fork, penlight |
 
-No AI portrait of Diana. A real photograph can replace `regalia` or sit
-beside the executive summary.
+No AI portrait of Diana, and no generated people or classrooms. A real
+photograph can replace `regalia` or sit beside the executive summary.
+`instruments` is a stopgap until real photographs arrive; replace it then.
+
+`instruments` is not in a frame. Its edges are dissolved into `pine-900`
+inside the image files, so the objects appear to lie on the page in a patch
+of light. Three things keep that seamless, and all three are in the files,
+not the CSS:
+
+- The dissolve is done before export with fine grain added, because a
+  smooth fade across tones this dark shows contour rings in 8-bit colour.
+- The files are saved at higher quality than the other images (AVIF 74,
+  WebP 90, JPEG 84). At the usual settings the codecs remove the grain.
+- Each file's border is nudged until it decodes to exactly `#0F2220` in the
+  browser. Codecs round a flat dark colour by a step, and a step is visible.
+
+Do not fade it with a CSS mask or overlay: blending two near-black greens
+in the browser rounds a step darker and leaves a ring. If `pine-900`
+changes, the files have to be made again.
 
 Icons are small inline SVGs (external-link arrow, plus, menu). No emoji.
 
