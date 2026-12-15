@@ -105,6 +105,13 @@ stay under about 70 characters.
 - **Career row:** a `<details>` element. Summary shows years, status,
   title and organization. Opening it shows the description and tags.
   Arriving from the map opens the row and marks it for a moment.
+- **Education stage:** the degrees sit on a full-width `pine-900` band
+  with the regalia photographed into it: label, heading and degree list in
+  the left five columns, the still life anchored to the bottom right and
+  running off the right edge. Below 1024px the list comes first and the
+  still life closes the band; below 620px a closer crop is used. The
+  affiliations follow on paper as one row: the heading in the margin
+  column, three lists beside it.
 - **Ledger:** figure in Besley over a small label, separated by hairlines.
 - **Navigation:** fixed, three states. Clear at the very top of the page,
   dark and blurred while the hero scrolls beneath it, paper once the hero
@@ -121,18 +128,20 @@ daylight from upper left.
 |---|---|
 | `hero-drape` | Hero background (desktop), cropped block (mobile) |
 | `velvet` | Texture behind the philosophy quote |
-| `regalia` | Beside the degrees |
+| `regalia-wide`, `regalia-m` | The education stage: the whole frame from 620px up, a closer crop below |
 | `drape-tall` | Contact section |
 | `instruments` | Under the results heading: stethoscope, reflex hammer, tuning fork, penlight |
 
 No AI portrait of Diana, and no generated people or classrooms. A real
-photograph can replace `regalia` or sit beside the executive summary.
-`instruments` is a stopgap until real photographs arrive; replace it then.
+photograph belongs beside the executive summary. `instruments` is a
+stopgap until real photographs arrive; replace it then.
 
-`instruments` is not in a frame. Its edges are dissolved into `pine-900`
-inside the image files, so the objects appear to lie on the page in a patch
-of light. Three things keep that seamless, and all three are in the files,
-not the CSS:
+`instruments` and the two `regalia` sets are not in frames. Their edges
+are dissolved into `pine-900` inside the image files, so the objects appear
+to lie on the page in a patch of light: all four edges of `instruments`;
+the left, top and right of `regalia-wide`; the top of `regalia-m`. The
+bottom of the regalia is left as shot, because the band ends there. Three
+things keep that seamless, and all three are in the files, not the CSS:
 
 - The dissolve is done before export with fine grain added, because a
   smooth fade across tones this dark shows contour rings in 8-bit colour.
@@ -141,9 +150,9 @@ not the CSS:
 - Each file's border is nudged until it decodes to exactly `#0F2220` in the
   browser. Codecs round a flat dark colour by a step, and a step is visible.
 
-Do not fade it with a CSS mask or overlay: blending two near-black greens
-in the browser rounds a step darker and leaves a ring. If `pine-900`
-changes, the files have to be made again.
+Do not fade them with a CSS mask or overlay: blending two near-black
+greens in the browser rounds a step darker and leaves a ring. If
+`pine-900` changes, the files have to be made again.
 
 Icons are small inline SVGs (external-link arrow, plus, menu). No emoji.
 

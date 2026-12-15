@@ -705,21 +705,50 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   background: var(--ink); color: var(--paper);
   font: 600 var(--t-label)/1.3 var(--sans);
 }
-.cred__art { margin-top: 40px; max-width: 26rem; }
-.cred__art img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 50%; border-radius: 4px; }
-.cred__aff { margin-top: clamp(56px, 7vw, 104px); }
 .aff { display: grid; column-gap: var(--gap); row-gap: 36px; margin-top: 28px; }
 .aff > div { padding-top: 16px; border-top: 2px solid var(--ink); }
 .aff h4 { font: 600 var(--t-label)/1.4 var(--sans); letter-spacing: 0; color: var(--apricot-700); }
 .aff ul { margin-top: 10px; }
 .aff li { padding: 11px 0; border-top: 1px solid var(--line); font-size: var(--t-small); line-height: 1.45; }
 .aff li:first-child { border-top: 0; }
+
+/* The education stage: the wide regalia photograph is the ground the degrees
+   are set on. The image files are already dissolved into pine-900 where they
+   meet the band (left, top, right), so nothing is faded here. See DESIGN.md. */
+.stage { position: relative; isolation: isolate; overflow: hidden; }
+.stage__in { padding-top: clamp(64px, 10vw, 112px); }
+.stage__text { position: relative; z-index: 1; }
+.stage .sec__label { margin: 0 0 18px; }
+.stage .edu li { border-color: var(--line-dark); }
+.stage .edu__year { color: var(--apricot-400); }
+.stage .edu p { color: var(--mist); }
+.stage .gpa { background: var(--paper); color: var(--ink); }
+.stage__art { margin-top: -4vw; aspect-ratio: 1620 / 1530; }
+.stage__art picture { display: block; }
+.stage__art img { width: 100%; height: auto; }
+@media (min-width: 620px) {
+  /* The wide frame, a little over full width so its dissolved right edge hangs off-screen. */
+  .stage__art { width: calc(100% / .95); margin-top: -5vw; aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1024px) {
+  .stage__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(88px, 8vw, 128px); }
+  .stage__text { grid-column: 1 / span 5; }
+  /* Anchored bottom right. Its dissolved right edge hangs off-screen until the band is wider than the picture can cover. */
+  .stage__art { --w: min(106%, 1500px); position: absolute; z-index: -1; right: max(calc(var(--w) * -.05), calc(50% - 1000px)); bottom: 0; width: var(--w); margin: 0; }
+}
+/* With system colours the band is no longer dark, so the image cannot sit behind the text. */
+@media (forced-colors: active) {
+  .stage__art { margin-top: 0; }
+}
+@media (forced-colors: active) and (min-width: 1024px) {
+  .stage__in { padding-bottom: 0; }
+  .stage__art { position: static; width: 100%; }
+}
+
+.creds__aff { padding-block: clamp(56px, 8vw, 112px); }
 @media (min-width: 900px) {
-  .cred { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
-  .cred__edu { grid-column: 1 / span 5; }
-  .cred__art { grid-column: 7 / -1; margin-top: 8px; max-width: none; }
-  .cred__aff { grid-column: 1 / -1; }
-  .aff { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .creds__aff-h { grid-column: 1 / span 3; padding: 14px 12px 0 0; border-top: 2px solid var(--ink); }
+  .creds__aff .aff { grid-column: 4 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
 }
 
 /* ---------- Scholarship ---------- */
@@ -805,7 +834,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   @page { margin: 16mm 15mm; }
   html { scroll-behavior: auto; }
   body { background: #fff; color: #000; }
-  .hdr, .skip, picture, .cred__art, .results__art, .roles__bar, .role__toggle, .btn, .map, .xlink__icon { display: none !important; }
+  .hdr, .skip, picture, .stage__art, .results__art, .roles__bar, .role__toggle, .btn, .map, .xlink__icon { display: none !important; }
   .hero, .hero__ledger, .sec--dark, .sec--sage, .sec--white, .career, .career__opener, .quote, .contact, .ftr { background: none !important; color: #000 !important; }
   .hero { display: block; min-height: 0; }
   .hero__stage { display: block; padding: 0 0 12px; }
@@ -833,7 +862,10 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   .ftr__brand { font-size: 11pt; }
   .ftr__meta br { display: none; }
   .contact__email { margin: 14px 0 0; }
-  .gpa { background: none; color: #000; border: 1px solid #000; }
+  .gpa, .stage .gpa { background: none; color: #000; border: 1px solid #000; }
+  .stage__in { padding-block: 0; }
+  .stage .edu li { border-color: #bbb; }
+  .creds__aff { padding-block: 18px 28px; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font: 400 8.5pt var(--sans); word-break: break-all; }
   * { animation: none !important; transition: none !important; }
 }
