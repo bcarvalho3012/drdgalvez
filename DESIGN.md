@@ -92,7 +92,8 @@ stay under about 70 characters.
   fill with paper text. Hover swaps to the other fill. Focus shows a 2px
   outline offset 3px.
 - **Link:** 1px underline, thicker and apricot on hover.
-- **Tag:** pill outline, label size, slightly condensed width.
+- **Tag:** pill outline, label size, slightly condensed width. Used only
+  where it adds a fact the title and description do not.
 - **Career map:** the centrepiece of the career section. One lane per
   role, most recent first, on a year axis shared by all of them (2011 to
   the current year). The current role is apricot and ends in a point,
@@ -144,3 +145,8 @@ link-preview image: the name set beside the hero drape.
 
 The words are Diana's and are not to be edited as part of design work.
 Only interface labels (menu, expand all, skip link, 404) were added.
+
+One copy edit has been made, as a separate piece of work approved line by
+line: first person throughout, each figure stated once, role descriptions
+cut to what was done, and tags kept only where they add a fact. Any further
+change to wording goes through the same before-and-after approval.
