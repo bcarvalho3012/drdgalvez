@@ -77,6 +77,8 @@ stay under about 70 characters.
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160.
   Section padding is `clamp(72px, 10vw, 152px)`.
 - Below 900px the margin column stacks above the content.
+- The hero uses the drape as a full background from 1024px. Below that the
+  picture is a block under the text, so type never sits on the fabric.
 
 ## Shape and depth
 
@@ -95,8 +97,10 @@ stay under about 70 characters.
   title, organization and a year-strip (one cell per year since 2011).
   Opening it shows the description and tags.
 - **Ledger:** figure in Besley over a small label, separated by hairlines.
-- **Navigation:** fixed. Transparent over the hero, paper once scrolled,
-  with a scroll progress line. Full-screen menu below 900px.
+- **Navigation:** fixed, three states. Clear at the very top of the page,
+  dark and blurred while the hero scrolls beneath it, paper once the hero
+  has passed, with a scroll progress line. Full-screen menu below 900px.
+  Without JavaScript it stays dark throughout.
 
 ## Imagery
 
