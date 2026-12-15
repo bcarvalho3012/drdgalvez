@@ -456,31 +456,98 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 
 /* ---------- Career ---------- */
 .career { background: var(--paper); }
-.career__opener { position: relative; background: var(--pine-900); color: var(--paper); isolation: isolate; --focus: var(--apricot-400); }
-.career__art { display: block; }
-.career__art img { width: 100%; height: 100%; object-fit: cover; }
-.career__head { padding-block: 36px 44px; }
-.career__head .sec__sub { color: rgba(244, 245, 241, .86); }
-@media (max-width: 899.98px) {
-  .career__art { aspect-ratio: 4 / 3; overflow: hidden; }
+.career__opener {
+  background: var(--pine-900); color: var(--paper); --focus: var(--apricot-400);
+  padding-block: clamp(56px, 8vw, 112px) clamp(44px, 6vw, 80px);
 }
+.career__head .sec__sub { color: rgba(244, 245, 241, .86); }
 @media (min-width: 900px) {
-  .career__opener { display: flex; align-items: flex-end; min-height: clamp(380px, 40vw, 600px); }
-  .career__art { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-  .career__art img { object-position: 50% 68%; }
-  .career__opener::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(10, 23, 22, .82) 0%, rgba(10, 23, 22, .6) 34%, rgba(10, 23, 22, 0) 62%);
-  }
-  .career__head { width: min(100% - 2 * var(--gutter), var(--max)); padding-block: 64px clamp(44px, 5vw, 72px); }
-  .career__head .sec__body { grid-column: 4 / span 5; }
+  .career__head .sec__body { grid-column: 4 / span 6; }
+}
+
+/* The career map. One lane per role, most recent first, on a year axis shared by all of them.
+   --n is the number of years on the axis; --s and --e are a role's first and last year, counted from 1. */
+.map { margin-top: clamp(36px, 5vw, 64px); --rule: rgba(244, 245, 241, .09); --every: 5; }
+.map__axis, .map__lanes {
+  background:
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / calc(100% / var(--n, 16) * var(--every)) 100%,
+    linear-gradient(var(--rule), var(--rule)) 100% 0 / 1px 100% no-repeat;
+}
+/* The years a degree was earned are tinted from top to bottom, so each one can be read against the roles around it. */
+.map__plot { position: relative; isolation: isolate; }
+.map__marks { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.map__mark {
+  position: absolute; top: 0; bottom: 0;
+  left: calc((var(--y) - 1) / var(--n, 16) * 100%); width: calc(100% / var(--n, 16));
+  background: linear-gradient(rgba(244, 245, 241, .1), rgba(244, 245, 241, .035) 75%);
+  box-shadow: inset 0 2px 0 var(--apricot-500);
+}
+.map__mark span {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+  font: 600 .75rem/1 var(--sans); color: var(--apricot-400);
+}
+.map__axis {
+  display: grid; grid-template-columns: repeat(var(--n, 16), minmax(0, 1fr));
+  padding-block: 12px 38px;
+  font: 500 .75rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--mist);
+}
+.map__axis span { padding-left: 6px; white-space: nowrap; }
+.map__axis span:not(:nth-child(5n + 1)) { visibility: hidden; }
+.map__lanes { padding-block: 4px 12px; border-top: 1px solid var(--line-dark); }
+
+.map__lane { display: block; padding-block: 9px; color: inherit; text-decoration: none; transition: opacity .2s ease; }
+.map__lane:focus-visible { outline-offset: 0; }
+/* The name starts where its bar starts. When it would run off the right edge, the spacer gives way and it slides back in. */
+.map__label { display: flex; }
+.map__label::before { content: ""; flex: 0 1 calc((var(--s) - 1) / var(--n, 16) * 100%); }
+.map__name { flex: none; max-width: 100%; font: 500 var(--t-small)/1.35 var(--sans); text-wrap: balance; }
+.map__lane--late .map__name { text-align: right; }
+.map__track { display: grid; grid-template-columns: repeat(var(--n, 16), minmax(0, 1fr)); margin-top: 6px; }
+.map__bar { grid-column: var(--s) / calc(var(--e) + 1); height: 12px; border-radius: 2px; background: var(--paper); transform-origin: 0 50%; }
+/* The current role ends in a point: it is still running. */
+.map__lane--current .map__bar {
+  background: var(--apricot-500); border-radius: 2px 0 0 2px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+.map__lane--foundation .map__bar { background: none; box-shadow: inset 0 0 0 1.5px var(--mist); }
+.map__lane:hover .map__name {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--apricot-500);
+}
+@media (hover: hover) {
+  .map__lanes:has(.map__lane:hover) .map__lane:not(:hover) { opacity: .45; }
+}
+
+.map__key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font: 500 var(--t-label)/1.4 var(--sans); color: var(--mist); }
+.map__key li { display: inline-flex; align-items: center; gap: 8px; }
+.map__key li::before { content: ""; width: 22px; height: 8px; border-radius: 2px; background: var(--paper); }
+.map__key .map__key--current::before { background: var(--apricot-500); }
+.map__key .map__key--foundation::before { background: none; box-shadow: inset 0 0 0 1.5px var(--mist); }
+
+@media (min-width: 900px) {
+  .map { --every: 1; }
+  .map__axis span:not(:nth-child(5n + 1)) { visibility: visible; }
+  .map__lane { padding-block: 7px; }
+  .map__mark span { left: 6px; transform: none; }
+}
+
+/* High-contrast modes drop background colours, so the bars are drawn in the system's own colours there. */
+@media (forced-colors: active) {
+  .map__bar, .map__key li::before { forced-color-adjust: none; background: CanvasText; }
+  .map__lane--current .map__bar, .map__key .map__key--current::before { background: Highlight; }
+  .map__lane--foundation .map__bar, .map__key .map__key--foundation::before { background: none; box-shadow: inset 0 0 0 2px CanvasText; }
+  .map__mark { box-shadow: inset 1px 0 0 CanvasText, inset -1px 0 0 CanvasText; }
+}
+
+/* Bars draw once, oldest first, when the map first scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .map:not(.is-in) .map__bar { transform: scaleX(0); }
+  .js .map .map__bar { transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 }
 
 .roles { padding-block: clamp(28px, 4vw, 48px) var(--sec); }
-.roles__bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; }
-.axis { display: none; }
+.roles__bar { display: flex; padding-bottom: 14px; }
 
-.role { border-top: 1px solid var(--line); }
+.role { border-top: 1px solid var(--line); scroll-margin-top: 12px; }
 .role:last-child { border-bottom: 1px solid var(--line); }
 .role summary {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
@@ -493,15 +560,9 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .role__status { display: inline-flex; align-items: center; gap: 8px; font: 600 var(--t-label)/1.4 var(--sans); color: var(--muted); }
 .role__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 .role--current .role__status::before { background: var(--apricot-500); }
-.role--foundation .role__status::before { background: var(--pine-500); }
+.role--foundation .role__status::before { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .role__title { margin-top: 10px; }
 .role__org { margin-top: 6px; font: 500 var(--t-small)/1.45 var(--sans); color: var(--apricot-700); }
-
-.strip { display: grid; grid-template-columns: repeat(var(--n, 16), minmax(0, 1fr)); gap: 3px; margin-top: 16px; max-width: 420px; }
-.strip i { height: 12px; border-radius: 1px; background: rgba(15, 31, 29, .1); }
-.strip i.on { background: var(--ink); }
-.role--current .strip i.on { background: var(--apricot-500); }
-.role--foundation .strip i.on { background: var(--pine-500); }
 
 .role__toggle {
   position: absolute; right: 0; top: 20px;
@@ -528,24 +589,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 @media (min-width: 900px) {
   .roles__bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
   .roles__bar .textbtn { grid-column: 4 / span 6; justify-self: start; }
-  .axis {
-    grid-column: 10 / span 3; margin-right: 46px;
-    display: grid; grid-template-columns: repeat(var(--n, 16), minmax(0, 1fr)); gap: 3px;
-    font: 500 .75rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted);
-  }
-  .axis span { justify-self: center; width: 0; display: flex; justify-content: center; white-space: nowrap; }
-  .axis span:nth-child(1) { grid-column: 1; }
-  .axis span:nth-child(2) { grid-column: 6; }
-  .axis span:nth-child(3) { grid-column: 11; }
-  .axis span:nth-child(4) { grid-column: var(--n, 16); }
   .role summary {
     grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto;
     column-gap: var(--gap); padding: 22px 0 24px;
   }
   .role__when { grid-column: 1 / span 3; grid-row: 1 / span 2; flex-direction: column; align-items: flex-start; row-gap: 8px; }
-  .role__title { grid-column: 4 / span 6; grid-row: 1; margin-top: 0; }
-  .role__org { grid-column: 4 / span 6; grid-row: 2; }
-  .strip { grid-column: 10 / span 3; grid-row: 1 / span 2; align-self: start; margin: 9px 46px 0 0; max-width: none; }
+  .role__title { grid-column: 4 / span 8; grid-row: 1; margin-top: 0; }
+  .role__org { grid-column: 4 / span 8; grid-row: 2; }
   .role__toggle { top: 20px; }
   .role__more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-bottom: 32px; }
   .role__more > * { grid-column: 4 / span 6; }
@@ -560,10 +610,13 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   }
 }
 
-/* Year strips fill in once, left to right, when the list first scrolls into view. */
+/* Arriving from the map: the row is marked for a moment. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .roles:not(.is-in) .strip i.on { background: rgba(15, 31, 29, .1); }
-  .js .roles .strip i.on { transition: background-color .5s ease; transition-delay: calc(var(--r, 0) * 45ms + var(--c, 0) * 55ms); }
+  .role:target { animation: arrive 2.2s ease-out .25s backwards; }
+}
+@keyframes arrive {
+  from { background-color: var(--apricot-200); box-shadow: -14px 0 0 var(--apricot-200), 14px 0 0 var(--apricot-200); }
+  to { background-color: rgba(248, 221, 203, 0); box-shadow: -14px 0 0 rgba(248, 221, 203, 0), 14px 0 0 rgba(248, 221, 203, 0); }
 }
 
 /* ---------- Results ---------- */
@@ -750,19 +803,18 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
   @page { margin: 16mm 15mm; }
   html { scroll-behavior: auto; }
   body { background: #fff; color: #000; }
-  .hdr, .skip, picture, .cred__art, .roles__bar, .role__toggle, .btn, .strip, .xlink__icon { display: none !important; }
+  .hdr, .skip, picture, .cred__art, .roles__bar, .role__toggle, .btn, .map, .xlink__icon { display: none !important; }
   .hero, .hero__ledger, .sec--dark, .sec--sage, .sec--white, .career, .career__opener, .quote, .contact, .ftr { background: none !important; color: #000 !important; }
   .hero { display: block; min-height: 0; }
   .hero__stage { display: block; padding: 0 0 12px; }
-  .hero__stage::after, .career__opener::after { display: none; }
+  .hero__stage::after { display: none; }
   .hero__content > * { max-width: none; }
   .hero__title, .hero .xlink, .result h3, .role__org, .edu__year, .aff h4, .pub__type { color: #000 !important; }
   .hero__creds, .hero__statement, .hero__now dt, .ledger dt, .hero__note, .sec__label, .sec__sub, .career__head .sec__sub,
   .result__desc, .contact__lead, .contact__label, .ftr, .ftr__brand, .role__more p, .diffs p, .pillars p, .voice figcaption, .metrics dt, .edu p, .pub p { color: #222 !important; }
   .hero__name .line { overflow: visible; }
   .hero__now div, .hero__ledger, .ledger > div, .hero__aside { border-color: #bbb !important; }
-  .career__opener { display: block; min-height: 0; }
-  .career__head { padding-block: 0 8px; width: auto; }
+  .career__opener { padding-block: 0 8px; }
   .roles { padding-block: 0 var(--sec); }
   .role::details-content { content-visibility: visible; block-size: auto; }
   .role summary { padding-right: 0; }

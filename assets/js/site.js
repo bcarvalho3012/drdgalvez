@@ -16,6 +16,7 @@
     const footer = doc.querySelector('.ftr');
     const skip = doc.querySelector('.skip');
     const roles = doc.querySelector('[data-roles]');
+    const map = doc.querySelector('[data-map]');
     const quote = doc.querySelector('[data-scrub]');
 
     /* ---- Philosophy quote: words brighten as the quote scrolls through view ---- */
@@ -110,7 +111,8 @@
       const links = new Map();
       nav.querySelectorAll('ul a[href^="#"]').forEach((a) => links.set(a.getAttribute('href').slice(1), a));
       /* Every section is watched. One without a link of its own names the link it belongs under
-         in data-spy, so the mark is the same whether the reader is scrolling down or up. */
+         in data-spy. The margins leave a single line across the window, so only one section can
+         be on it and the mark is the same whether the reader is scrolling down or up. */
       const spy = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
@@ -120,7 +122,7 @@
             else a.removeAttribute('aria-current');
           });
         });
-      }, { rootMargin: '-40% 0px -55% 0px' });
+      }, { rootMargin: '-42% 0px -58% 0px' });
       doc.querySelectorAll('main > section').forEach((section) => spy.observe(section));
     }
 
@@ -131,38 +133,60 @@
       if (thisYear > Number(yearEl.textContent)) yearEl.textContent = String(thisYear);
     }
 
-    /* ---- Career list ---- */
-    if (roles) {
-      const items = Array.from(roles.querySelectorAll('details'));
-      items.forEach((item, i) => item.style.setProperty('--r', i));
-
-      /* The strips are written through 2026. Add a cell for each year since, so "Present" stays true. */
+    /* ---- Career map ---- */
+    if (map) {
+      /* The map is written through 2026. Add a year to the axis for each year since, and run the
+         current role out to it, so "Present" stays true. */
+      const FIRST_YEAR = 2011;
       const WRITTEN_THROUGH = 2026;
       const extra = new Date().getFullYear() - WRITTEN_THROUGH;
       if (extra > 0 && extra < 40) {
-        roles.style.setProperty('--n', 16 + extra);
-        roles.querySelectorAll('.strip').forEach((strip) => {
-          const current = strip.hasAttribute('data-present');
-          let filled = strip.querySelectorAll('.on').length;
-          for (let k = 0; k < extra; k += 1) {
-            const cell = doc.createElement('i');
-            if (current) { cell.className = 'on'; cell.style.setProperty('--c', filled); filled += 1; }
-            strip.appendChild(cell);
-          }
-        });
-        const axisEnd = roles.querySelector('[data-axis-end]');
-        if (axisEnd) axisEnd.textContent = String(WRITTEN_THROUGH + extra);
+        const years = WRITTEN_THROUGH - FIRST_YEAR + 1 + extra;
+        const axis = map.querySelector('.map__axis');
+        map.style.setProperty('--n', years);
+        for (let k = 1; axis && k <= extra; k += 1) {
+          const label = doc.createElement('span');
+          label.textContent = String(WRITTEN_THROUGH + k);
+          axis.appendChild(label);
+        }
+        map.querySelectorAll('[data-present]').forEach((lane) => lane.style.setProperty('--e', years));
       }
 
-      /* Fill the strips once, when the list first comes into view. */
+      /* Draw the bars once, when the map first comes into view. */
       if ('IntersectionObserver' in window) {
         const once = new IntersectionObserver((entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) { roles.classList.add('is-in'); once.disconnect(); }
-        }, { rootMargin: '0px 0px -18% 0px' });
-        once.observe(roles);
+          if (entries.some((entry) => entry.isIntersecting)) { map.classList.add('is-in'); once.disconnect(); }
+        }, { rootMargin: '0px 0px -12% 0px' });
+        once.observe(map.querySelector('.map__lanes') || map);
       } else {
-        roles.classList.add('is-in');
+        map.classList.add('is-in');
       }
+      addEventListener('beforeprint', () => map.classList.add('is-in'));
+    }
+
+    /* ---- Career list ---- */
+    if (roles) {
+      const items = Array.from(roles.querySelectorAll('details'));
+
+      /* A bar on the map opens the row it points to. So does arriving with the row's address. */
+      const openRow = (hash) => {
+        if (!/^#role-\d+$/.test(hash)) return null;
+        const row = doc.getElementById(hash.slice(1));
+        if (!row || !roles.contains(row)) return null;
+        row.open = true;
+        return row;
+      };
+      if (map) {
+        map.addEventListener('click', (event) => {
+          const link = event.target.closest ? event.target.closest('a[href^="#role-"]') : null;
+          const row = link && openRow(link.getAttribute('href'));
+          const summary = row && row.querySelector('summary');
+          /* Focus follows, once the browser has made the jump, so the keyboard carries on from the row. */
+          if (summary) setTimeout(() => summary.focus({ preventScroll: true }), 0);
+        });
+      }
+      addEventListener('hashchange', () => openRow(location.hash));
+      openRow(location.hash);
 
       /* Expand all / Collapse all */
       const toggleAll = roles.querySelector('[data-toggle-all]');

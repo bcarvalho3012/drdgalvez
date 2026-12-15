@@ -24,10 +24,10 @@ Tokens live in `:root` in `assets/css/site.css`. Use the names, never raw values
 | `--pine-900` | `#0F2220` | Dark sections |
 | `--pine-800` | `#1A302D` | Hairlines and raised areas on dark |
 | `--pine-700` | `#2B443F` | Borders on dark |
-| `--pine-500` | `#4B635E` | "Foundation" marker in the career chart |
+| `--pine-500` | `#4B635E` | Dividers between short notes on dark |
 | `--paper` | `#F4F5F1` | Page background |
 | `--white` | `#FFFFFF` | Alternate light surface |
-| `--sage` | `#E7ECE5` | Alternate light surface, empty chart cells |
+| `--sage` | `#E7ECE5` | Alternate light surface |
 | `--ink` | `#0F1F1D` | Text on light |
 | `--muted` | `#4A5F5B` | Secondary text on light |
 | `--mist` | `#A9BAB5` | Secondary text on dark |
@@ -93,9 +93,17 @@ stay under about 70 characters.
   outline offset 3px.
 - **Link:** 1px underline, thicker and apricot on hover.
 - **Tag:** pill outline, label size, slightly condensed width.
+- **Career map:** the centrepiece of the career section. One lane per
+  role, most recent first, on a year axis shared by all of them (2011 to
+  the current year). The current role is apricot and ends in a point,
+  earlier roles are paper, the clinical foundation is an outline. The
+  years the three degrees were earned are tinted columns behind the bars,
+  so each degree can be read against the role that followed it. A lane is
+  a link to its row in the list below. Every figure on the map comes from
+  the career list and the Education list; nothing is derived or counted.
 - **Career row:** a `<details>` element. Summary shows years, status,
-  title, organization and a year-strip (one cell per year since 2011).
-  Opening it shows the description and tags.
+  title and organization. Opening it shows the description and tags.
+  Arriving from the map opens the row and marks it for a moment.
 - **Ledger:** figure in Besley over a small label, separated by hairlines.
 - **Navigation:** fixed, three states. Clear at the very top of the page,
   dark and blurred while the hero scrolls beneath it, paper once the hero
@@ -111,7 +119,6 @@ daylight from upper left.
 | File | Where |
 |---|---|
 | `hero-drape` | Hero background (desktop), cropped block (mobile) |
-| `still-books` | Opens the career section |
 | `velvet` | Texture behind the philosophy quote |
 | `regalia` | Beside the degrees |
 | `drape-tall` | Contact section |
@@ -129,7 +136,7 @@ link-preview image: the name set beside the hero drape.
 
 - One hero entrance on load.
 - The philosophy quote brightens word by word as it scrolls through view.
-- Career year-strips fill in once when the list first appears.
+- The bars of the career map draw once, oldest first, when it first appears.
 - Everything else responds to an action (hover, focus, open, close).
 - `prefers-reduced-motion: reduce` turns all of it off.
 

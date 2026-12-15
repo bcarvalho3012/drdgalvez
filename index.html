@@ -220,14 +220,6 @@
   <!-- Career Journey -->
   <section class="career" id="experience" aria-labelledby="career-h">
     <div class="career__opener">
-      <picture class="career__art">
-        <source media="(min-width: 900px)" type="image/avif" srcset="assets/img/still-books-1280.avif 1280w, assets/img/still-books-1920.avif 1920w, assets/img/still-books-2720.avif 2720w" sizes="100vw" width="2720" height="1530">
-        <source media="(min-width: 900px)" type="image/webp" srcset="assets/img/still-books-1280.webp 1280w, assets/img/still-books-1920.webp 1920w, assets/img/still-books-2720.webp 2720w" sizes="100vw" width="2720" height="1530">
-        <source media="(min-width: 900px)" srcset="assets/img/still-books-1920.jpg" width="2720" height="1530">
-        <source type="image/avif" srcset="assets/img/still-books-m-640.avif 640w, assets/img/still-books-m-960.avif 960w, assets/img/still-books-m-1280.avif 1280w" sizes="100vw">
-        <source type="image/webp" srcset="assets/img/still-books-m-640.webp 640w, assets/img/still-books-m-960.webp 960w, assets/img/still-books-m-1280.webp 1280w" sizes="100vw">
-        <img src="assets/img/still-books-m-960.jpg" alt="A stethoscope resting on a stack of three cloth-bound books, with an apricot velvet ribbon marking a page." width="1680" height="1260" loading="lazy" decoding="async">
-      </picture>
       <div class="wrap grid career__head">
         <p class="sec__label sec__label--static">Professional Journey</p>
         <header class="sec__body">
@@ -235,20 +227,99 @@
           <p class="sec__sub">From bedside nurse to academic leader—each role building toward the next.</p>
         </header>
       </div>
+
+      <!-- The career map: one bar per role on a shared year axis. Each bar links to its row below.
+           --s and --e are the first and last year of the role, counted from 2011 = 1. -->
+      <nav class="wrap map" aria-label="Career timeline, 2011 to the present" data-map>
+        <div class="map__plot">
+        <!-- The years the three degrees were earned (from the Education list), as tinted columns behind the bars. -->
+        <div class="map__marks" aria-hidden="true">
+          <span class="map__mark" style="--y:1"><span>BSN</span></span>
+          <span class="map__mark" style="--y:11"><span>MSN</span></span>
+          <span class="map__mark" style="--y:13"><span>DNP</span></span>
+        </div>
+        <div class="map__axis" aria-hidden="true"><span>2011</span><span>2012</span><span>2013</span><span>2014</span><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <ol class="map__lanes">
+          <li style="--s:13;--e:16;--i:9" data-present>
+            <a class="map__lane map__lane--current map__lane--late" href="#role-10">
+              <span class="map__label"><span class="map__name">Clinical Assistant Professor &amp; Level 1 Coordinator</span><span class="vh">, 2023–Present, Current</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:12;--e:13;--i:8">
+            <a class="map__lane map__lane--late" href="#role-9">
+              <span class="map__label"><span class="map__name">Clinical Associate Lecturer&nbsp;— Adjunct Faculty</span><span class="vh">, 2022–2023, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:11;--e:12;--i:7">
+            <a class="map__lane map__lane--late" href="#role-8">
+              <span class="map__label"><span class="map__name">Assistant Professor&nbsp;— ASN Program</span><span class="vh">, 2021–2022, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:11;--e:12;--i:6">
+            <a class="map__lane map__lane--late" href="#role-7">
+              <span class="map__label"><span class="map__name">Adjunct Clinical Faculty &amp; Clinical Associate Lecturer</span><span class="vh">, 2021–2022, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:11;--e:11;--i:5">
+            <a class="map__lane map__lane--late" href="#role-6">
+              <span class="map__label"><span class="map__name">CNA Program Curriculum Developer &amp; Instructor</span><span class="vh">, 2021, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:10;--e:11;--i:4">
+            <a class="map__lane map__lane--late" href="#role-5">
+              <span class="map__label"><span class="map__name">Adjunct Faculty&nbsp;— Nursing Clinical Instructor</span><span class="vh">, 2020–2021, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:8;--e:12;--i:3">
+            <a class="map__lane" href="#role-4">
+              <span class="map__label"><span class="map__name">Adjunct Faculty&nbsp;— Clinical, Lab &amp; Simulation Instructor</span><span class="vh">, 2018–2022, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:8;--e:8;--i:2">
+            <a class="map__lane" href="#role-3">
+              <span class="map__label"><span class="map__name">Adjunct Faculty&nbsp;— Nursing &amp; Simulation Instructor</span><span class="vh">, 2018, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:6;--e:11;--i:1">
+            <a class="map__lane" href="#role-2">
+              <span class="map__label"><span class="map__name">Adjunct Nursing Clinical Instructor &amp; Lab Faculty</span><span class="vh">, 2016–2021, Previous</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+          <li style="--s:1;--e:7;--i:0">
+            <a class="map__lane map__lane--foundation" href="#role-1">
+              <span class="map__label"><span class="map__name">Staff Nurse &amp; Charge Nurse</span><span class="vh">, 2011–2017, Foundation</span></span>
+              <span class="map__track" aria-hidden="true"><span class="map__bar"></span></span>
+            </a>
+          </li>
+        </ol>
+        </div>
+        <ul class="map__key" aria-hidden="true">
+          <li class="map__key--current">Current</li>
+          <li>Previous</li>
+          <li class="map__key--foundation">Foundation</li>
+        </ul>
+      </nav>
     </div>
 
     <div class="wrap roles" data-roles>
       <div class="roles__bar">
         <button class="textbtn" type="button" data-toggle-all>Expand all</button>
-        <div class="axis" aria-hidden="true"><span>2011</span><span>2016</span><span>2021</span><span data-axis-end>2026</span></div>
       </div>
 
-      <details class="role role--current" open>
+      <details class="role role--current" id="role-10" open>
         <summary>
           <span class="role__when"><span class="role__years">2023–Present</span> <span class="role__status">Current</span></span>
           <h3 class="role__title">Clinical Assistant Professor &amp; Level 1 Coordinator</h3>
           <span class="role__org">University of Massachusetts Boston&nbsp;— ABSN Program</span>
-          <span class="strip" aria-hidden="true" data-present><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i class="on" style="--c:2"></i><i class="on" style="--c:3"></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -262,12 +333,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-9">
         <summary>
           <span class="role__when"><span class="role__years">2022–2023</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Clinical Associate Lecturer&nbsp;— Adjunct Faculty</h3>
           <span class="role__org">University of Massachusetts Boston&nbsp;— ABSN Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -280,12 +350,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-8">
         <summary>
           <span class="role__when"><span class="role__years">2021–2022</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Assistant Professor&nbsp;— ASN Program</h3>
           <span class="role__org">Bunker Hill Community College&nbsp;— Registered Nursing Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -298,12 +367,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-7">
         <summary>
           <span class="role__when"><span class="role__years">2021–2022</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Adjunct Clinical Faculty &amp; Clinical Associate Lecturer</h3>
           <span class="role__org">University of Massachusetts Boston&nbsp;— RN to BSN &amp; ABSN Programs</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -316,12 +384,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-6">
         <summary>
           <span class="role__when"><span class="role__years">2021</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">CNA Program Curriculum Developer &amp; Instructor</h3>
           <span class="role__org">Labouré College&nbsp;— Certified Nursing Assistant Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -334,12 +401,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-5">
         <summary>
           <span class="role__when"><span class="role__years">2020–2021</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Adjunct Faculty&nbsp;— Nursing Clinical Instructor</h3>
           <span class="role__org">Simmons University&nbsp;— Registered Nursing Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -352,12 +418,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-4">
         <summary>
           <span class="role__when"><span class="role__years">2018–2022</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Adjunct Faculty&nbsp;— Clinical, Lab &amp; Simulation Instructor</h3>
           <span class="role__org">Labouré College&nbsp;— Registered Nursing Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i class="on" style="--c:2"></i><i class="on" style="--c:3"></i><i class="on" style="--c:4"></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -370,12 +435,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-3">
         <summary>
           <span class="role__when"><span class="role__years">2018</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Adjunct Faculty&nbsp;— Nursing &amp; Simulation Instructor</h3>
           <span class="role__org">Quincy College&nbsp;— Registered Nursing Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -388,12 +452,11 @@
         </div>
       </details>
 
-      <details class="role">
+      <details class="role" id="role-2">
         <summary>
           <span class="role__when"><span class="role__years">2016–2021</span> <span class="role__status">Previous</span></span>
           <h3 class="role__title">Adjunct Nursing Clinical Instructor &amp; Lab Faculty</h3>
           <span class="role__org">Bunker Hill Community College&nbsp;— Registered Nursing Program</span>
-          <span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i class="on" style="--c:2"></i><i class="on" style="--c:3"></i><i class="on" style="--c:4"></i><i class="on" style="--c:5"></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
@@ -406,12 +469,11 @@
         </div>
       </details>
 
-      <details class="role role--foundation">
+      <details class="role role--foundation" id="role-1">
         <summary>
           <span class="role__when"><span class="role__years">2011–2017</span> <span class="role__status">Foundation</span></span>
           <h3 class="role__title">Staff Nurse &amp; Charge Nurse</h3>
           <span class="role__org">South Shore Hospital &amp; New England Sinai Hospital</span>
-          <span class="strip" aria-hidden="true"><i class="on" style="--c:0"></i><i class="on" style="--c:1"></i><i class="on" style="--c:2"></i><i class="on" style="--c:3"></i><i class="on" style="--c:4"></i><i class="on" style="--c:5"></i><i class="on" style="--c:6"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="role__toggle" aria-hidden="true"></span>
         </summary>
         <div class="role__more">
