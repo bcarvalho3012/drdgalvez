@@ -124,6 +124,13 @@
       doc.querySelectorAll('main > section').forEach((section) => spy.observe(section));
     }
 
+    /* ---- Footer: the copyright year never falls behind ---- */
+    const yearEl = doc.querySelector('[data-year]');
+    if (yearEl) {
+      const thisYear = new Date().getFullYear();
+      if (thisYear > Number(yearEl.textContent)) yearEl.textContent = String(thisYear);
+    }
+
     /* ---- Career list ---- */
     if (roles) {
       const items = Array.from(roles.querySelectorAll('details'));
